@@ -453,35 +453,6 @@
         border-color: var(--soft);
       }
 
-      /* ---------- Banner (replaces the football game) ---------- */
-      .banner {
-        position: relative;
-        height: 140px;
-        overflow: hidden;
-        border-bottom: 1px solid var(--line);
-        background: linear-gradient(135deg, #1d2a4a, #0f1626 55%, #18120f);
-      }
-      .light .banner {
-        background: linear-gradient(135deg, #dbe6ff, #eef2fb 55%, #f5ece4);
-      }
-      .banner canvas {
-        position: absolute;
-        inset: 0;
-        width: 100%;
-        height: 100%;
-        opacity: 0.55;
-      }
-      .banner .lbl {
-        position: absolute;
-        inset: 0;
-        display: grid;
-        place-items: center;
-        font: 600 11px var(--mono);
-        letter-spacing: 0.3em;
-        text-transform: uppercase;
-        color: var(--muted);
-      }
-
       /* ---------- Profile ---------- */
       .profile {
         display: flex;
@@ -1588,13 +1559,7 @@
     </header>
 
     <main id="top">
-      <!-- Banner placeholder (football game removed) -->
-      <div style="padding-top: 61px">
-        <div class="col banner">
-          <canvas id="bannerCv"></canvas>
-          <div class="lbl">Showreel / cover video</div>
-        </div>
-      </div>
+      <div style="padding-top: 61px"></div>
 
       <!-- Profile -->
       <div class="col pad">
@@ -2047,7 +2012,6 @@
             r: "999px",
             lab: label("BTN"),
           });
-          plBox(rectOf($(".banner")), "media", { lab: "BANNER" });
           plBox(rectOf($(".avatar")), "media", {
             r: "12px",
             lab: "AVATAR",
@@ -2119,36 +2083,6 @@
             new Promise((r) => setTimeout(r, 1200)),
           ]).then(() => requestAnimationFrame(buildLoader));
 
-        /* ---------- Banner canvas: drifting pixel field ---------- */
-        const cv = $("#bannerCv"),
-          cx = cv.getContext("2d");
-        let bt = 0;
-        function drawBanner() {
-          const W = cv.clientWidth,
-            H = cv.clientHeight,
-            s = 8;
-          if (cv.width !== W) {
-            cv.width = W;
-            cv.height = H;
-          }
-          cx.clearRect(0, 0, W, H);
-          const light = document.documentElement.classList.contains("light");
-          for (let y = 0; y < H; y += s)
-            for (let x = 0; x < W; x += s) {
-              const v =
-                Math.sin(x * 0.035 + bt) * Math.cos(y * 0.06 - bt * 0.7) +
-                Math.sin((x + y) * 0.02 + bt * 0.5);
-              if (v > 0.55) {
-                cx.fillStyle = light
-                  ? `rgba(37,99,235,${(v - 0.55) * 0.5})`
-                  : `rgba(255,255,255,${(v - 0.55) * 0.35})`;
-                cx.fillRect(x, y, s - 2, s - 2);
-              }
-            }
-          bt += 0.012;
-          requestAnimationFrame(drawBanner);
-        }
-        drawBanner();
 
         /* ---------- Rotating role ---------- */
         let ri = 0;
